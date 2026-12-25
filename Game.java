@@ -13,13 +13,22 @@ public class Game {
 	}
 
 	private void simulatePossession(Team offense) {
-		double x = Math.random();
-		if (x < offense.getFgPercentage()) {
-			offense.addPoints(2);
+		double shotSelection = Math.random();
+		double shotRoll = Math.random();
+
+		if (shotSelection < offense.getThreePointTendency()) {
+			if (shotRoll < offense.getThreePointPercentage())
+				offense.addPoints(3);
+		} else {
+			if (shotRoll < offense.getTwoPointPercentage()) {
+				offense.addPoints(2);
+			}
 		}
 	}
 
 	public void simulateGame() {
+		team1.resetScore();
+		team2.resetScore();
 		for (int i = 0; i < possessionsPerTeam; i++) {
 			simulatePossession(team1);
 			simulatePossession(team2);

@@ -2,8 +2,8 @@ public class ProjectHoops {
 	
 	public static void main(String[] args) {
 
-		Team heat = new Team("Heat", 0.48);
-		Team celtics = new Team("Celtics", 0.51);
+		Team heat = TeamFactory.createHeat();
+		Team celtics = TeamFactory.createCeltics();
 
 		Game game1 = new Game(heat, celtics, 100);
 		game1.simulateGame();

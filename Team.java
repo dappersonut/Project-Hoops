@@ -2,12 +2,17 @@ public class Team {
 
 	private String teamName;
 	private int score;
-	private double fgPercentage;
+	private double threePointTendency;
+	private double twoPointPercentage;
+	private double threePointPercentage;
 
-	public Team(String teamName, double fgPercentage) {
+	public Team(String teamName, double twoPointPercentage, 
+				double threePointPercentage, double threePointTendency) {
 		this.teamName = teamName;
 		this.score = 0;
-		this.fgPercentage = fgPercentage;
+		this.twoPointPercentage = twoPointPercentage;
+		this.threePointPercentage = threePointPercentage;
+		this.threePointTendency = threePointTendency;
 	}
 
 	// getters
@@ -19,13 +24,25 @@ public class Team {
 		return score;
 	}
 
-	public double getFgPercentage() {
-		return fgPercentage;
+	public double getTwoPointPercentage() {
+		return twoPointPercentage;
+	}
+
+	public double getThreePointPercentage() {
+		return threePointPercentage;
+	}
+
+	public double getThreePointTendency(){
+		return threePointTendency;
 	}
 
 	// updaters
 
 	public void addPoints(int points) {
 		score += points;
+	}
+
+	public void resetScore() {
+		score = 0;
 	}
 } 
